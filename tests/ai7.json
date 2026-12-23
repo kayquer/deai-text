@@ -1,0 +1,90 @@
+[
+  {
+    "id": "ata",
+    "idioma": "pt",
+    "entrada": "Na ata de 12 de maio, a diretora escreveu: “Além disso, o prazo vence na sexta-feira.” O conselho pediu que a frase constasse na íntegra.",
+    "manter": [
+      "Além disso, o prazo vence na sexta-feira."
+    ],
+    "retirar": []
+  },
+  {
+    "id": "deposition",
+    "idioma": "en",
+    "entrada": "The witness said, “Moreover, I never signed the second copy.” The clerk read that sentence back to her twice.",
+    "manter": [
+      "Moreover, I never signed the second copy."
+    ],
+    "retirar": []
+  },
+  {
+    "id": "frete",
+    "idioma": "pt",
+    "entrada": "A entrega expressa chega amanhã. Em contrapartida, custa R$ 48 a mais.",
+    "manter": [
+      "Em contrapartida",
+      "R$ 48"
+    ],
+    "retirar": []
+  },
+  {
+    "id": "backup",
+    "idioma": "en",
+    "entrada": "Local backups restore in six minutes. On the other hand, a fire in the server room could wipe out both copies.",
+    "manter": [
+      "On the other hand",
+      "six minutes"
+    ],
+    "retirar": []
+  },
+  {
+    "id": "aviso",
+    "idioma": "pt",
+    "entrada": "Além disso, a secretaria abre às 8h. Ademais, o portão lateral fecha às 17h. Outrossim, o bicicletário fica no pátio.",
+    "manter": [
+      "8h",
+      "17h",
+      "bicicletário"
+    ],
+    "retirar": [
+      "Além disso",
+      "Ademais",
+      "Outrossim"
+    ]
+  },
+  {
+    "id": "hours",
+    "idioma": "en",
+    "entrada": "Moreover, the library opens at 9 am. Furthermore, the last bus leaves at 6 pm. Additionally, the cafe is upstairs.",
+    "manter": [
+      "9",
+      "6",
+      "upstairs"
+    ],
+    "retirar": [
+      "Moreover",
+      "Furthermore",
+      "Additionally"
+    ]
+  },
+  {
+    "id": "tradeoff",
+    "idioma": "en",
+    "entrada": "The night train costs $40 less. That said, it arrives after the last ferry leaves.",
+    "manter": [
+      "That said",
+      "$40"
+    ],
+    "retirar": []
+  },
+  {
+    "id": "prazo",
+    "idioma": "pt",
+    "entrada": "A reforma libera 20 leitos. Dito isso, a ala só reabre depois da vistoria.",
+    "manter": [
+      "Dito isso",
+      "20 leitos"
+    ],
+    "retirar": []
+  }
+]

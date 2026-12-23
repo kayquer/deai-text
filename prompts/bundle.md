@@ -1087,7 +1087,16 @@ Vary groupings. Use two items, four items, or a full sentence instead of triads.
 
 ---
 
-## Transition Phrases to Remove or Rewrite
+## Transition Phrases
+
+For AI-7, identify the relation between the sentences before editing. Keep a single
+transition that signals a real contrast, trade-off or qualification. A benefit followed
+by a drawback or a condition counts even if both statements are true. Leave the
+connector intact and out of the findings table. Apply the edits below to filler only.
+
+- Keep “The lease is cheaper. That said, it runs for five years.”
+- Cut “Moreover, the shop opens at noon. Additionally, the door is blue.” to
+  “The shop opens at noon. The door is blue.”
 
 - "Moreover" / "Furthermore" / "Additionally" → restructure so the connection is obvious, or use "and," "also," "on top of that"
 - "In today's [X]" / "In an era where" → cut or state specific context
@@ -1508,6 +1517,14 @@ não é português:
 ---
 
 ## Conectores de enchimento (`AI-7`)
+
+Antes de marcar AI-7, identifique a relação entre as frases. Preserve o conector isolado
+que introduz uma ressalva, um custo ou uma condição para obter um benefício. As duas
+afirmações podem ser verdadeiras e ainda assim contrastar. Deixe esse uso fora da tabela.
+
+- Mantenha “O curso é gratuito. Em contrapartida, exige dedicação integral.”
+- De “Além disso, a sala fica no térreo. Ademais, a aula começa às dez.” para
+  “A sala fica no térreo. A aula começa às dez.”
 
 Marque por acúmulo, não isoladamente. Um `Além disso` está ok; quatro parágrafos abertos com
 conector diferente cada é o modelo costurando blocos que não têm relação lógica entre si.

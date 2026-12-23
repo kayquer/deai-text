@@ -31,6 +31,7 @@ fi
 # diferente da testada, e isso ninguém percebe olhando o verde dos casos.
 if [ $# -eq 0 ] && [ -f tools/build.py ]; then
   "${python_cmd[@]}" tools/build.py --verificar || exit 1
+  "${python_cmd[@]}" tests/test_loop.py
 fi
 
 exec "${python_cmd[@]}" tests/verify.py "$@"

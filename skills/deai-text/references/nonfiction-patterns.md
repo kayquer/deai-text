@@ -66,7 +66,16 @@ Vary groupings. Use two items, four items, or a full sentence instead of triads.
 
 ---
 
-## Transition Phrases to Remove or Rewrite
+## Transition Phrases
+
+For AI-7, identify the relation between the sentences before editing. Keep a single
+transition that signals a real contrast, trade-off or qualification. A benefit followed
+by a drawback or a condition counts even if both statements are true. Leave the
+connector intact and out of the findings table. Apply the edits below to filler only.
+
+- Keep “The lease is cheaper. That said, it runs for five years.”
+- Cut “Moreover, the shop opens at noon. Additionally, the door is blue.” to
+  “The shop opens at noon. The door is blue.”
 
 - "Moreover" / "Furthermore" / "Additionally" → restructure so the connection is obvious, or use "and," "also," "on top of that"
 - "In today's [X]" / "In an era where" → cut or state specific context

@@ -194,6 +194,14 @@ não é português:
 
 ## Conectores de enchimento (`AI-7`)
 
+Antes de marcar AI-7, identifique a relação entre as frases. Preserve o conector isolado
+que introduz uma ressalva, um custo ou uma condição para obter um benefício. As duas
+afirmações podem ser verdadeiras e ainda assim contrastar. Deixe esse uso fora da tabela.
+
+- Mantenha “O curso é gratuito. Em contrapartida, exige dedicação integral.”
+- De “Além disso, a sala fica no térreo. Ademais, a aula começa às dez.” para
+  “A sala fica no térreo. A aula começa às dez.”
+
 Marque por acúmulo, não isoladamente. Um `Além disso` está ok; quatro parágrafos abertos com
 conector diferente cada é o modelo costurando blocos que não têm relação lógica entre si.
 

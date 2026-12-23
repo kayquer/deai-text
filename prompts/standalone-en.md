@@ -31,7 +31,8 @@ AI-6   Formatting — em dashes that accumulate (2+ in a paragraph, or more than
        formulaic headers (Overview, Key Points, Summary)
 AI-7   Transition filler and template phrases — Moreover, Furthermore, Additionally,
        It's worth noting that, When it comes to, In today's [X], At the end of the day,
-       "a [adjective] step towards [adjective] [noun]"
+       "a [adjective] step towards [adjective] [noun]". Keep a single connector
+       marking a genuine trade-off, contrast or qualification.
 AI-8   Assistant artifacts — Great question!, Certainly!, Let's dive in!, I hope this
        helps!, Feel free to reach out, "To answer your question", "let me break this
        down step by step", "As of my last update"

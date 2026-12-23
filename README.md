@@ -212,6 +212,8 @@ deai-text/
 
 ### Desenvolvimento
 
+O [ciclo de melhoria da AI-7](loops/ai7.md) compara as mesmas oito entradas em três rodadas por versão. Rode `python3 tests/test_loop.py` para conferir a avaliação das 48 respostas arquivadas sem chamar o modelo.
+
 A suíte de reescrita usa o Claude CLI. Para verificar a cobertura e a integridade dos prompts, basta o Python 3.
 
 ```bash
@@ -293,6 +295,8 @@ See the [directory table and plugin commands](#instalação) for Codex, Copilot 
 "De-AI this text: [paste]" · "Remove AI patterns from this article" · "Audit this for AI writing tells" · "Humanize this writing". If your agent skips the skill, mention `deai-text` by name.
 
 ### Development
+
+The [AI-7 evaluation](loops/ai7.md) compares three runs per version on eight fixed inputs. Run `python3 tests/test_loop.py` to replay the scoring of all 48 archived responses offline.
 
 The rewrite tests use the Claude CLI. Coverage and prompt consistency checks only need Python 3.
 

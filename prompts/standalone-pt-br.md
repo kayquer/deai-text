@@ -45,6 +45,7 @@ AI-6   Formatação — travessão acumulado (2+ no mesmo parágrafo, ou mais de
 AI-7   Conectores de enchimento — Além disso, Ademais, Outrossim, Por fim, Nesse sentido,
        Dessa forma, Diante disso, Sendo assim, Vale ressaltar, É importante destacar,
        Com isso em mente, Dito isso, "Ou seja" repetido, "Isso significa que" repetido.
+       Preserve o conector isolado que marca contraste, custo ou ressalva.
        Marque por acúmulo. O conserto quase nunca é trocar o conector: é juntar os dois
        parágrafos ou cortar um.
 AI-8   Artefatos de assistente — Ótima pergunta!, Excelente ponto!, Com certeza!,
