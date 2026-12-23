@@ -143,7 +143,7 @@ A table of every AI pattern identified. One row per finding:
 | `AI-1` | "leverage our robust platform" | Two Tier 1 words in five words |
 | `AI-10 (C-5)` | "faster, cleaner, smarter" | Triple-beat list, third item adds nothing |
 
-Note whether a finding is an isolated instance or part of a pattern. If a flagged word is defensible in context, put it in section 4 under "kept on purpose" instead of the table — don't flag what you're not going to change.
+Note whether a finding is an isolated instance or part of a pattern. If a flagged word is defensible in context, put it in section 3 under "kept on purpose" instead of the table — don't flag what you're not going to change.
 
 ### 2. Rewrite
 
@@ -153,9 +153,9 @@ Nothing but the rewritten text goes in this section. No commentary, no notes abo
 
 Five principles for human-sounding rewrites:
 1. **Vary sentence length** — mix short with long. Fragments are fine.
-2. **Be concrete** — replace vague claims with numbers, names, dates, or examples.
-3. **Have a voice** — where appropriate, use first person, state preferences, show reactions.
-4. **Cut the neutrality** — humans have opinions. If the piece should take a position, take it.
+2. **Be concrete** — use only details supplied by the author. Never invent facts, sources, dates or examples to fill gaps. If a key detail is missing, ask for it in section 3.
+3. **Have a voice** — preserve the author's register, point of view and distinctive turns of phrase.
+4. **Keep the original stance** — preserve uncertainty, conditions and attribution. Never turn a possibility into a promise.
 5. **Earn your emphasis** — don't tell the reader something is interesting. Make it interesting.
 
 ### 3. What Changed
@@ -164,7 +164,7 @@ A brief summary of the major edits, by rule ID. Not every word — just the mean
 
 ### 4. Second Pass
 
-Re-read the rewritten version from section 2. Identify any remaining AI tells that survived the first pass — recycled transitions, lingering inflation, copula avoidance, filler phrases, uniform rhythm, or anything from the reference catalogs. Fix them, return the corrected text inline, and note what changed. If the rewrite is clean, say so.
+Re-read the rewritten version from section 2. Identify any remaining AI tells that survived the first pass — recycled transitions, lingering inflation, copula avoidance, filler phrases, uniform rhythm, or anything from the reference catalogs. Check the facts and qualifications against the source. Apply final edits directly in section 2 and summarize them here. If the rewrite is clean, say so.
 
 **Writing in Portuguese?** Use the same four headings, translated, keeping the numbers: `## 1. Auditoria`, `## 2. Reescrita`, `## 3. O que mudou`, `## 4. Segunda passada`.
 

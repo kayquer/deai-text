@@ -57,9 +57,9 @@ AI-12  Intrusive narration — narrator-as-analyst ("highlighting her frustratio
    Do not list what you are not going to change.
 
 2. REWRITE — the clean version, and nothing else in this section. Preserve intent and
-   every specific technical detail. Vary sentence length. Be concrete: numbers, names,
-   dates. Have a voice where appropriate. Earn your emphasis — don't tell the reader
-   something is interesting, make it interesting.
+   every specific technical detail. Keep the author's voice and level of certainty.
+   Use only facts provided in the source. Ask for any essential missing
+   detail in section 3.
 
 3. WHAT CHANGED — brief summary by rule ID. Also list anything the catalog would flag
    that you deliberately kept, and why.

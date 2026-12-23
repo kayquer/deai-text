@@ -10,17 +10,27 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-falta=0
-command -v claude  >/dev/null || { echo "falta: claude (https://claude.com/claude-code)"; falta=1; }
-command -v python3 >/dev/null || { echo "falta: python3"; falta=1; }
-[ "$falta" -eq 0 ] || exit 1
+if python3 -V >/dev/null 2>&1; then
+  python_cmd=(python3)
+elif py -3 -V >/dev/null 2>&1; then
+  python_cmd=(py -3)
+else
+  echo "falta: Python 3" >&2
+  exit 1
+fi
+export PYTHONUTF8=1
+
+if [[ "${1:-}" != --cobertura ]] && ! command -v claude >/dev/null; then
+  echo "falta: claude (https://claude.com/claude-code)" >&2
+  exit 1
+fi
 
 # Só na rodada completa. Durante o desenvolvimento de um caso, prompts/ ainda
 # não precisa estar em dia — regenerar a cada iteração só suja o diff. Na
 # rodada que serve de gate, um prompt avulso defasado é uma skill publicada
 # diferente da testada, e isso ninguém percebe olhando o verde dos casos.
 if [ $# -eq 0 ] && [ -f tools/build.py ]; then
-  python3 tools/build.py --verificar || exit 1
+  "${python_cmd[@]}" tools/build.py --verificar || exit 1
 fi
 
-exec python3 tests/verify.py "$@"
+exec "${python_cmd[@]}" tests/verify.py "$@"

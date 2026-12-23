@@ -4,22 +4,22 @@
 
 # deai-text
 
-O **deai-text** é uma skill para Claude Code, Codex, Copilot CLI, OpenCode, OpenClaw e Hermes que remove padrões de escrita de IA de textos em português do Brasil e em inglês: ficção, artigo, copy de marketing e relatório. Para cada padrão, cita o trecho com o ID da regra, reescreve o texto e relê a reescrita. Também roda como system prompt em qualquer outro LLM.
+O **deai-text** revisa textos em **português brasileiro e inglês**. Identifica clichês, repetições e frases genéricas que dão ao texto cara de IA. Mostra onde cada padrão aparece, explica a mudança e revê a versão final para preservar os fatos e a voz de quem escreveu.
 
-*deai-text is a Claude Code skill that removes AI writing patterns from Portuguese and English text, citing each one with a rule ID.* → [English](#english)
+Use em e-mails, artigos, relatórios, posts, textos de marketing e ficção.
 
-```bash
-claude plugin marketplace add kayquer/deai-text
-claude plugin install deai-text
-```
+- **Em agentes** · [Instale a skill](#instalação) no Codex, Copilot CLI, OpenCode, OpenClaw, Hermes ou Claude Code.
+- **Em um chat** · Cole o [prompt em português](prompts/standalone-pt-br.md) ou [em inglês](prompts/standalone-en.md) e envie o texto. O [prompt completo](prompts/bundle.md) inclui os catálogos das 12 regras.
 
-Outras formas de instalar, inclusive como system prompt em qualquer LLM: [Instalação](#instalação).
+> Revise este e-mail para tirar o tom genérico. Mantenha meu jeito de escrever e os prazos que combinei com a equipe.
+
+*deai-text is a writing skill and standalone prompt for editing English and Brazilian Portuguese prose. It flags AI writing patterns and explains each revision.* [English guide](#english)
 
 ---
 
 ## Antes e depois
 
-Três casos reais. Todos saíram da suíte de testes do repo — `tests/casos/` — não foram escritos para o README.
+Os três textos de entrada vêm da [suíte de testes](tests/casos/). As revisões abaixo ilustram como aplicar as regras.
 
 ### 1. Release note (o gerúndio final)
 
@@ -29,9 +29,7 @@ Três casos reais. Todos saíram da suíte de testes do repo — `tests/casos/` 
 
 > **Depois**
 >
-> A nova versão integra o gateway de pagamento. Os dados do cartão não passam mais pelo nosso servidor — quem guarda é o adquirente.
->
-> O módulo financeiro fecha os relatórios sozinho, todo dia 1º. O painel agora aceita filtro por corretor, que era o pedido mais repetido no suporte.
+> A nova versão do sistema se integra ao gateway de pagamento. O módulo financeiro gera relatórios automáticos. No painel personalizado, o gestor acompanha os indicadores em tempo real.
 
 | ID | O que era |
 |---|---|
@@ -39,7 +37,7 @@ Três casos reais. Todos saíram da suíte de testes do repo — `tests/casos/` 
 | `AI-10` | quatro gerúndios finais: `garantindo`, `proporcionando`, `permitindo`, `contribuindo` |
 | `AI-1` | `assertiva` como decalque de *accurate* — em português significa outra coisa |
 
-O gerúndio final é **o** tique de texto de IA em português, e não tem equivalente em inglês. Repare no que ele fazia: `garantindo mais segurança` não diz segurança contra o quê. O depois diz — os dados não passam pelo servidor. A oração de gerúndio não estava enfeitando a informação, estava ocupando o lugar dela.
+O original promete mais segurança e eficiência sem explicar o que mudou. A revisão mantém os recursos descritos. Para recuperar a promessa de segurança, vale perguntar ao autor qual risco a integração reduz.
 
 ### 2. Artigo institucional (vocabulário e conector)
 
@@ -77,7 +75,9 @@ Este é o caso que a skill mais encontra e o único cujo conserto não é reescr
 
 > **Depois**
 >
-> O prazo de carência do saque-aniversário do FGTS é de 90 dias.
+> *There’s no answer to edit yet. What question should this reply address?*
+
+Aqui só sobrou uma pergunta para o autor. O original não informa nem o assunto da resposta.
 
 | ID | O que era |
 |---|---|
@@ -135,31 +135,14 @@ Duas coisas que fazem dela mais que uma lista de palavras proibidas:
 
 ### Instalação
 
-#### Como plugin (recomendado)
+#### Como skill
+
+Copie a pasta [skills/deai-text](skills/deai-text/) inteira, incluindo `references/`, para o diretório do seu agente. O caminho final deve terminar em `deai-text/SKILL.md`. Para agentes que leem `~/.agents/skills/`, use estes comandos no Bash.
 
 ```bash
-claude plugin marketplace add kayquer/deai-text
-claude plugin install deai-text
-```
-
-O repositório é o marketplace e o plugin ao mesmo tempo. `claude plugin details deai-text` mostra o que ele carrega. O mesmo `.claude-plugin/plugin.json` serve Codex, Copilot CLI e OpenClaw.
-
-#### No Hermes, como plugin
-
-```bash
-hermes plugins install kayquer/deai-text
-hermes plugins enable deai-text
-```
-
-O Hermes lê o `plugin.json` da raiz (formato [Agent Plugins](https://agent-plugins.org/) v1) e instala o plugin desativado; o segundo comando ativa.
-
-#### Como skill, em qualquer agente
-
-A skill fica em `skills/deai-text/`. Copie essa pasta inteira, com `references/`, para a pasta de skills do seu agente:
-
-```bash
-git clone --depth 1 https://github.com/kayquer/deai-text.git /tmp/deai-text
-cp -r /tmp/deai-text/skills/deai-text ~/.claude/skills/
+git clone --depth 1 https://github.com/kayquer/deai-text.git
+mkdir -p ~/.agents/skills
+cp -R deai-text/skills/deai-text ~/.agents/skills/
 ```
 
 | Agente | Pasta de skills do usuário |
@@ -170,13 +153,27 @@ cp -r /tmp/deai-text/skills/deai-text ~/.claude/skills/
 | OpenClaw | também lê `~/.openclaw/skills/` |
 | Hermes | `~/.hermes/skills/` |
 
-O agente detecta na próxima sessão. O OpenCode não instala plugin de manifesto, só skill.
+Se você instalou uma versão anterior à v0.3, confira se a pasta de instalação contém o `SKILL.md` diretamente. A partir da v0.3, copie apenas a subpasta `skills/deai-text/` do repositório.
 
-**Instalou antes da v0.3 com `git clone` direto em `~/.claude/skills/deai-text`?** Na v0.3 o `SKILL.md` saiu da raiz do repositório para `skills/deai-text/`, e um `git pull` nessa pasta deixa a skill sem `SKILL.md` na raiz. Apague a pasta e instale de novo com os comandos acima.
+#### Como prompt
 
-#### Qualquer outro LLM
+Cole o [prompt curto](prompts/standalone-pt-br.md) em uma conversa e envie seu texto. Se a ferramenta aceitar instruções de sistema e houver espaço para os catálogos, use o [prompt completo](prompts/bundle.md).
 
-Cole `prompts/bundle.md` como system prompt — é o `SKILL.md` mais todos os catálogos num arquivo só. Se o contexto for curto, `prompts/standalone-pt-br.md` é a versão condensada.
+#### Como plugin
+
+**Hermes**
+
+```bash
+hermes plugins install kayquer/deai-text
+hermes plugins enable deai-text
+```
+
+**Claude Code**
+
+```bash
+claude plugin marketplace add kayquer/deai-text
+claude plugin install deai-text
+```
 
 ### Como usar
 
@@ -185,7 +182,7 @@ Cole `prompts/bundle.md` como system prompt — é o `SKILL.md` mais todos os ca
 - "Humanize essa escrita"
 - "Esse texto parece escrito por IA, arruma"
 
-A skill dispara automaticamente nesse tipo de pedido.
+Se o agente não selecionar a skill automaticamente, mencione `deai-text` no pedido.
 
 ### Estrutura do projeto
 
@@ -215,10 +212,13 @@ deai-text/
 
 ### Desenvolvimento
 
+A suíte de reescrita usa o Claude CLI. Para verificar a cobertura e a integridade dos prompts, basta o Python 3.
+
 ```bash
 ./init.sh                     # roda tudo
 ./init.sh caso-01             # um caso
 ./init.sh --cobertura         # matriz de cobertura; grátis, não chama a API
+python3 tools/build.py --verificar  # confere os prompts e as versões
 DEAI_MODELO=opus ./init.sh    # outro modelo (default: sonnet)
 ```
 
@@ -234,11 +234,11 @@ Não. Ele não calcula a probabilidade de um texto ter sido gerado por IA. Ele a
 **Funciona em português?**
 Sim. O catálogo em português do Brasil é próprio, não tradução do inglês. Ele cobre padrões que não existem em inglês, como o gerúndio final e decalques como `alavancar` e `acionável`.
 
-**Precisa do Claude Code?**
-Não. No Claude Code ele instala como plugin. Em qualquer outro LLM (ChatGPT, Gemini e outros), cole `prompts/bundle.md` como system prompt.
+**Posso usar sem instalar nada?**
+Sim. Cole o [prompt curto](prompts/standalone-pt-br.md) no chat e envie o texto.
 
 **Como ele evita corrigir texto que já estava certo?**
-A suíte de regressão tem casos de `nao-marca`: termos corretos que precisam sobreviver à reescrita, como `robusto` em econometria e `possui` em matrícula de imóvel.
+A suíte de regressão tem casos de `nao-marca` com termos que precisam sobreviver à reescrita, como `robusto` em econometria e `possui` em matrícula de imóvel.
 
 **Qual a diferença para o Português Técnico Controlado?**
 O deai-text remove padrões de escrita de IA de qualquer texto. O [Português Técnico Controlado](https://github.com/kayquer/portugues-tecnico-controlado) reescreve texto técnico (runbook, documentação, procedimento) para ter uma leitura só. A regra PTC-9 do PTC adapta o catálogo do deai-text.
@@ -276,36 +276,31 @@ Two things make it more than a word blacklist:
 
 ### Installation
 
+**Agent skill** · Copy [skills/deai-text](skills/deai-text/) including `references/` into your agent’s skills directory. For agents that read `~/.agents/skills/`, run these commands in Bash.
+
 ```bash
-# As a plugin (recommended) — the repo is both marketplace and plugin
-claude plugin marketplace add kayquer/deai-text
-claude plugin install deai-text
-
-# Hermes, as a plugin (Agent Plugins v1 plugin.json; installs disabled)
-hermes plugins install kayquer/deai-text
-hermes plugins enable deai-text
-
-# As a skill, in any agent: copy skills/deai-text/ (with references/)
-git clone --depth 1 https://github.com/kayquer/deai-text.git /tmp/deai-text
-cp -r /tmp/deai-text/skills/deai-text ~/.claude/skills/
+git clone --depth 1 https://github.com/kayquer/deai-text.git
+mkdir -p ~/.agents/skills
+cp -R deai-text/skills/deai-text ~/.agents/skills/
 ```
 
-Skill folders: `~/.claude/skills/` (Claude Code; OpenCode reads it too), `~/.agents/skills/` (Codex, Copilot CLI, OpenClaw, OpenCode), `~/.openclaw/skills/` (OpenClaw), `~/.hermes/skills/` (Hermes). `.claude-plugin/plugin.json` also serves Codex, Copilot CLI and OpenClaw; OpenCode installs skills, not manifest plugins.
+See the [directory table and plugin commands](#instalação) for Codex, Copilot CLI, OpenCode, OpenClaw, Hermes and Claude Code. If upgrading from before v0.3, make sure the installed folder contains `SKILL.md` directly.
 
-**Installed before v0.3 with a `git clone` straight into `~/.claude/skills/deai-text`?** `SKILL.md` moved from the repo root to `skills/deai-text/` in v0.3. Delete that folder and install again with the commands above.
-
-For any other LLM, paste `prompts/bundle.md` as a system prompt — it is `SKILL.md` plus every catalog flattened into one file. `prompts/standalone-en.md` is the condensed version.
+**Standalone prompt** · Paste the [short English prompt](prompts/standalone-en.md) into a chat, then send your text. The [full prompt](prompts/bundle.md) includes all reference catalogs.
 
 ### Usage
 
-"De-AI this text: [paste]" · "Remove AI patterns from this article" · "Audit this for AI writing tells" · "Humanize this writing". The skill triggers automatically on requests like these.
+"De-AI this text: [paste]" · "Remove AI patterns from this article" · "Audit this for AI writing tells" · "Humanize this writing". If your agent skips the skill, mention `deai-text` by name.
 
 ### Development
+
+The rewrite tests use the Claude CLI. Coverage and prompt consistency checks only need Python 3.
 
 ```bash
 ./init.sh                     # run everything
 ./init.sh caso-01             # one case
 ./init.sh --cobertura         # coverage matrix; free, makes no API calls
+python3 tools/build.py --verificar  # check prompts and versions
 DEAI_MODELO=opus ./init.sh    # different model (default: sonnet)
 ```
 
@@ -318,8 +313,8 @@ The runner does not compare text — LLM output is not deterministic, and the pr
 **Is deai-text an AI text detector?**
 No. It does not score how likely a text is to be AI-generated. It points out concrete patterns, cites each one with a rule ID and rewrites the passage.
 
-**Does it work outside Claude Code?**
-Yes. Paste `prompts/bundle.md` as the system prompt in any LLM.
+**Can I use it without installing anything?**
+Yes. Paste the [short prompt](prompts/standalone-en.md) into a chat and send your text.
 
 **Which languages does it cover?**
 English and Brazilian Portuguese, each with its own catalog.

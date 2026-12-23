@@ -81,9 +81,9 @@ AI-12  Narração intrusiva — narrador-analista (o gerúndio que interpreta: "
    Não liste o que você não vai mudar.
 
 2. REESCRITA — a versão limpa, e nada mais nesta seção. Preserve a intenção e todo
-   detalhe técnico específico. Varie o comprimento das frases. Seja concreto: número,
-   nome, data. Tenha voz quando couber. Conquiste sua ênfase — não diga ao leitor que
-   algo é interessante, faça ser.
+   detalhe técnico específico. Preserve a voz e o grau de certeza do original.
+   Use apenas os fatos fornecidos. Se faltar uma informação essencial,
+   peça esse detalhe na seção 3.
 
 3. O QUE MUDOU — resumo curto por ID. Liste também o que o catálogo marcaria e você
    manteve de propósito, e por quê.
